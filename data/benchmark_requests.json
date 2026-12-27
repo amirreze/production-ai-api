@@ -1,0 +1,82 @@
+[
+  {
+    "name": "duplicate annual subscription charge",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "Our finance team was charged twice for the annual Pro subscription this morning. Invoice INV-4821 shows two identical charges, but we only renewed once. Please confirm which charge will be refunded.",
+      "customer_tier": "pro"
+    }
+  },
+  {
+    "name": "checkout outage",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "None of our customers can complete checkout. The payment page has returned a 503 since about 09:20 UTC, and our dashboard shows a sharp drop in successful orders. This is affecting production.",
+      "customer_tier": "enterprise"
+    }
+  },
+  {
+    "name": "locked out after MFA reset",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "I replaced my phone and can no longer pass MFA. The recovery codes are also unavailable, so I am locked out of the workspace and cannot access our team's billing settings.",
+      "customer_tier": "pro"
+    }
+  },
+  {
+    "name": "request for audit export",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "Could you add a downloadable CSV export for the audit log? Our compliance team needs to review login and permission changes each quarter. A date range filter would make the export much more useful.",
+      "customer_tier": "enterprise"
+    }
+  },
+  {
+    "name": "intermittent API timeouts",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "API requests to the contacts endpoint have been timing out intermittently for the last two hours. We see elevated latency but no errors in the status page. Retrying usually works, although it is slowing down our sync.",
+      "customer_tier": "free"
+    }
+  },
+  {
+    "name": "invoice tax exemption",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "We are a tax-exempt nonprofit, but sales tax was added to our latest invoice. I uploaded our exemption certificate last week. Can you verify the document and issue a corrected invoice?",
+      "customer_tier": "pro"
+    }
+  },
+  {
+    "name": "invitation email not received",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "A new employee has not received the workspace invitation email. We resent it twice and checked spam. Their address is correct, and they need access before onboarding tomorrow.",
+      "customer_tier": "free"
+    }
+  },
+  {
+    "name": "team role customization",
+    "expected_valid": true,
+    "payload": {
+      "ticket_text": "We would like custom workspace roles so managers can view reports without editing settings or inviting users. Is this planned, and is there a recommended workaround in the meantime?",
+      "customer_tier": "enterprise"
+    }
+  },
+  {
+    "name": "too-short ticket text",
+    "expected_valid": false,
+    "payload": {
+      "ticket_text": "Help",
+      "customer_tier": "free"
+    }
+  },
+  {
+    "name": "unsupported customer tier",
+    "expected_valid": false,
+    "payload": {
+      "ticket_text": "Please help me understand how to update the email address on my account.",
+      "customer_tier": "trial"
+    }
+  }
+]
